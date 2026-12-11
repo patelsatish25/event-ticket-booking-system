@@ -1,6 +1,6 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
-const os = require("os");
+
 
 const connectDB = async () => {
     try {
@@ -9,9 +9,6 @@ const connectDB = async () => {
         }
 
         await mongoose.connect(process.env.MONGO_URI, {
-            runtimeAdapters: {
-                os: os
-            }
         });
 
         console.log("MongoDB connected successfully");

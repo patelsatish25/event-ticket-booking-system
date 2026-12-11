@@ -1,5 +1,9 @@
 const express=require('express')
+const AuthRoutes = require('./routes/authRoutes')
 const app=express()
+
+app.use(express.json())
+app.use("/api/auth",AuthRoutes)
 app.get("/test",(req,res)=>{
     res.status(200).json("app is work")
 })
