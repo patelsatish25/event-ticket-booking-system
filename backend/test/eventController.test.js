@@ -7,6 +7,7 @@ const app = require("../src/app");
 
 const User = require("../src/Model/User");
 const Event = require("../src/Model/Event");
+const Booking = require("../src/Model/Booking");
 
 let adminToken;
 let userToken;
@@ -357,4 +358,240 @@ describe("GET /api/events/search", () => {
 
         expect(response.statusCode).toBe(401);
     });
+});
+
+describe("PUT /api/events/:id", () => {
+
+    let event;
+
+    beforeEach(async () => {
+        event = await Event.create({
+            eventCode: "EVT201",
+            name: "Old Event Name",
+            venue: "Ahmedabad",
+            category: "conference",
+            date: new Date(Date.now() + 86400000),
+            price: 500,
+            totalSeats: 200,
+            availableSeats: 200
+        });
+    });
+
+    test("should update event successfully when admin", async () => {
+        const response = await request(app)
+            .put(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${adminToken}`)
+            .send({
+                name: "Updated Event Name",
+                venue: "Surat",
+                price: 700
+            });
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.success).toBe(true);
+        expect(response.body.data.name).toBe("Updated Event Name");
+        expect(response.body.data.venue).toBe("Surat");
+        expect(response.body.data.price).toBe(700);
+    });
+
+    test("should return 401 when user is not authenticated", async () => {
+        const response = await request(app)
+            .put(`/api/events/${event._id}`)
+            .send({ name: "Updated Event" });
+
+        expect(response.statusCode).toBe(401);
+    });
+
+    test("should return 403 when normal user tries to update event", async () => {
+        const response = await request(app)
+            .put(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${userToken}`)
+            .send({ name: "Updated Event" });
+
+        expect(response.statusCode).toBe(403);
+    });
+
+    test("should return 404 when event does not exist", async () => {
+        const mongoose = require("mongoose");
+        const invalidId = new mongoose.Types.ObjectId();
+
+        const response = await request(app)
+            .put(`/api/events/${invalidId}`)
+            .set("Authorization", `Bearer ${adminToken}`)
+            .send({ name: "Updated Event" });
+
+        expect(response.statusCode).toBe(404);
+    });
+
+    test("should return 400 when price is negative", async () => {
+        const response = await request(app)
+            .put(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${adminToken}`)
+            .send({ price: -100 });
+
+        expect(response.statusCode).toBe(400);
+    });
+
+});
+
+describe("DELETE /api/events/:id", () => {
+let event;
+let user;
+    beforeEach(async () => {
+    user = await User.create({
+        name: "Test User",
+        email: "bookingtest@example.com",
+        password: "password123",
+        role: "user"
+    });
+
+    event = await Event.create({
+        eventCode: "EVT301",
+        name: "Event To Delete",
+        venue: "Ahmedabad",
+        category: "conference",
+        date: new Date(Date.now() + 86400000),
+        price: 500,
+        totalSeats: 200,
+        availableSeats: 200
+    });
+});
+
+    // 1. Admin successfully deletes event
+    test("should delete event successfully when admin", async () => {
+        const response = await request(app)
+            .delete(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.success).toBe(true);
+
+        const deletedEvent = await Event.findById(event._id);
+
+        expect(deletedEvent).toBeNull();
+    });
+
+    // 2. Authentication required
+    test("should return 401 when user is not authenticated", async () => {
+        const response = await request(app)
+            .delete(`/api/events/${event._id}`);
+
+        expect(response.statusCode).toBe(401);
+    });
+
+    // 3. Only admin can delete event
+    test("should return 403 when normal user tries to delete event", async () => {
+        const response = await request(app)
+            .delete(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${userToken}`);
+
+        expect(response.statusCode).toBe(403);
+    });
+
+    // 4. Event does not exist
+    test("should return 404 when event does not exist", async () => {
+        const mongoose = require("mongoose");
+        const invalidId = new mongoose.Types.ObjectId();
+
+        const response = await request(app)
+            .delete(`/api/events/${invalidId}`)
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.statusCode).toBe(404);
+    });
+
+    // 5. Invalid MongoDB ID
+    test("should return 400 when event ID is invalid", async () => {
+        const response = await request(app)
+            .delete("/api/events/invalid-id")
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.statusCode).toBe(400);
+    });
+
+    // 6. Cancel related bookings before deleting event
+    test("should cancel all confirmed bookings before deleting event", async () => {
+
+        await Booking.create([
+            {
+                user: user._id,
+                event: event._id,
+                tickets: 2,
+                totalPrice: 1000,
+                status: "confirmed"
+            },
+            {
+                user: user._id,
+                event: event._id,
+                tickets: 1,
+                totalPrice: 500,
+                status: "confirmed"
+            }
+        ]);
+
+        const response = await request(app)
+            .delete(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.statusCode).toBe(200);
+
+        // Check bookings are still available
+        const bookings = await Booking.find({
+            event: event._id
+        });
+
+        expect(bookings).toHaveLength(2);
+
+        // All bookings should be cancelled
+        expect(bookings.every(booking => booking.status === "cancelled")).toBe(true);
+
+        // Event should be deleted
+        const deletedEvent = await Event.findById(event._id);
+
+        expect(deletedEvent).toBeNull();
+    });
+
+    // 7. Preserve already cancelled bookings
+    test("should preserve already cancelled bookings when deleting event", async () => {
+
+        await Booking.create([
+            {
+                user: user._id,
+                event: event._id,
+                tickets: 2,
+                totalPrice: 1000,
+                status: "cancelled"
+            }
+        ]);
+
+        const response = await request(app)
+            .delete(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.statusCode).toBe(200);
+
+        const bookings = await Booking.find({
+            event: event._id
+        });
+
+        expect(bookings).toHaveLength(1);
+        expect(bookings[0].status).toBe("cancelled");
+    });
+
+    // 8. Delete event when no bookings exist
+    test("should delete event when no bookings exist", async () => {
+
+        const response = await request(app)
+            .delete(`/api/events/${event._id}`)
+            .set("Authorization", `Bearer ${adminToken}`);
+
+        expect(response.statusCode).toBe(200);
+
+        const bookings = await Booking.find({
+            event: event._id
+        });
+
+        expect(bookings).toHaveLength(0);
+    });
+
 });
