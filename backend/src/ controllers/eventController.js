@@ -400,4 +400,70 @@ const deleteEvent = async (req, res) => {
         });
     }
 };
-module.exports = { createEvent ,getUpcomingEvents,searchEvents,updateEvent,deleteEvent};
+
+const addSeats = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { seats } = req.body;
+
+        // Validate seats
+        if (
+            seats === undefined ||
+            !Number.isInteger(seats) ||
+            seats <= 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Seats must be a positive whole number"
+            });
+        }
+
+        // Find event
+        const event = await Event.findById(id);
+
+        if (!event) {
+            return res.status(404).json({
+                success: false,
+                message: "Event not found"
+            });
+        }
+
+        // Add seats to total and available seats
+        const updatedEvent = await Event.findByIdAndUpdate(
+            id,
+            {
+                $inc: {
+                    totalSeats: seats,
+                    availableSeats: seats
+                }
+            },
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Seats added successfully",
+            data: updatedEvent
+        });
+
+    } catch (error) {
+
+        if (error.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid event ID"
+            });
+        }
+
+        console.error("ADD SEATS ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
+module.exports = { createEvent ,getUpcomingEvents,searchEvents,updateEvent,deleteEvent,addSeats};

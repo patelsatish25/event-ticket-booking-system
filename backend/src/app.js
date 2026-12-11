@@ -1,6 +1,7 @@
 const express=require('express')
 const AuthRoutes = require('./routes/authRoutes')
 const EventRoutes = require("./routes/eventRoutes");
+const BookingRoutes = require('./routes/bookingRoutes');
 
 
 const app=express()
@@ -8,6 +9,8 @@ const app=express()
 app.use(express.json())
 app.use("/api/auth",AuthRoutes)
 app.use("/api/events", EventRoutes);
+
+app.use("/api/bookings", BookingRoutes);
 app.get("/test",(req,res)=>{
     res.status(200).json("app is work")
 })
