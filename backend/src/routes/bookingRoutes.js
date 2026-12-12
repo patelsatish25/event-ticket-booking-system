@@ -3,7 +3,7 @@ const express = require("express");
 const {
     getMyBookings,
     cancelBooking
-} = require("../ controllers/Booking");
+} = require("../controllers/Booking");
 
 const authMiddleware = require("../middleware/authMiddleware");
 

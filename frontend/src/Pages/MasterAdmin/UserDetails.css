@@ -1,0 +1,640 @@
+
+/* =========================================
+   EVENTHUB - USER DETAILS PAGE
+   Professional Admin Dashboard Design
+========================================= */
+
+/* ===== Main container ===== */
+
+.user-details-container {
+    min-height: 100vh;
+    padding: 14px 24px;
+    box-sizing: border-box;
+    background: #f7f7fb;
+    color: #25233a;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== Back button ===== */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #ffffff;
+    border: 1px solid #e7e2ef;
+    border-radius: 8px;
+    color: #7040d9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 13px;
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: #f1ebff;
+    border-color: #cbb8f5;
+    transform: translateX(-2px);
+}
+
+/* =========================================
+   USER PROFILE
+========================================= */
+
+.user-profile-card {
+    background: linear-gradient(115deg, #6335d2, #8960ed);
+    border-radius: 13px;
+    padding: 17px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: white;
+    margin-bottom: 14px;
+    min-height: 105px;
+    box-shadow: 0 5px 18px rgba(112, 64, 232, 0.12);
+}
+
+.profile-avatar {
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    border-radius: 50%;
+    background: white;
+    color: #7040D9;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    border: 3px solid rgba(255,255,255,0.3);
+}
+
+.profile-main-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-label {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    color: #E8DDFF;
+}
+
+.profile-main-info h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 4px 0;
+    color: white;
+}
+
+.profile-main-info p {
+    font-size: 13px;
+    color: #F0EAFF;
+    margin: 0 0 7px;
+}
+
+.profile-main-info .role-badge {
+    background: white;
+    color: #6335D2;
+}
+
+.profile-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: white;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 9px 13px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7CF0B0;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.user-details-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.details-stat-card {
+    background: white;
+    border: 1px solid #E7E0F2;
+    border-radius: 12px;
+    padding: 14px 17px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 3px 12px rgba(48,30,85,0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.details-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(48,30,85,0.07);
+}
+
+.details-stat-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.details-stat-icon.purple {
+    background: #EDE5FF;
+    color: #7040D9;
+}
+
+.details-stat-icon.green {
+    background: #DDF7EA;
+    color: #138A55;
+}
+
+.details-stat-icon.orange {
+    background: #FFF0DF;
+    color: #D97706;
+}
+
+.details-stat-card span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #625D73;
+    margin-bottom: 3px;
+}
+
+.details-stat-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 3px;
+    color: #25213A;
+}
+
+.details-stat-card small {
+    font-size: 11px;
+    color: #817B91;
+}
+
+/* =========================================
+   INFORMATION SECTIONS
+========================================= */
+
+.details-section {
+    background: white;
+    border: 1px solid #E7E0F2;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(48,30,85,0.035);
+}
+
+.details-section-heading {
+    border-bottom: 1px solid #EEEAF4;
+    padding-bottom: 11px;
+    margin-bottom: 15px;
+}
+
+.details-section-heading h2 {
+    color: #25213A;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.details-section-heading p {
+    color: #716C80;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =========================================
+   ACCOUNT INFORMATION
+========================================= */
+
+.details-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 13px;
+}
+
+.details-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.details-info-item span {
+    color: #716C80;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.details-info-item strong {
+    color: #29243C;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.details-info-item .user-id {
+    font-size: 12px;
+    color: #7040D9;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}
+
+/* =========================================
+   ROLE BADGES
+========================================= */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    background: #EDE5FF;
+    color: #6332C5;
+}
+
+.role-badge.admin {
+    background: #FFF0DF;
+    color: #B96809;
+}
+
+.role-badge.master_admin {
+    background: #DDF7EA;
+    color: #138A55;
+}
+
+/* =========================================
+   ROLE MANAGEMENT
+========================================= */
+
+.role-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.role-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #E7E0F2;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #FFFFFF;
+    transition: all 0.2s ease;
+    min-width: 0;
+}
+
+.role-option:hover {
+    border-color: #BBA5EF;
+    background: #FBF9FF;
+}
+
+.role-option.selected {
+    border: 2px solid #7040D9;
+    background: #F6F1FF;
+    padding: 12px;
+    box-shadow: 0 3px 10px rgba(112, 64, 217, 0.07);
+}
+
+.role-option input {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    accent-color: #7040D9;
+    cursor: pointer;
+    margin: 2px 0 0;
+}
+
+.role-option strong {
+    color: #29243C;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.role-option p {
+    color: #716C80;
+    font-size: 11px;
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+/* =========================================
+   SAVE ROLE BUTTON
+========================================= */
+
+.save-role-button {
+    margin-top: 13px;
+    background: #7040D9;
+    color: white;
+    border: none;
+    padding: 10px 19px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.save-role-button:hover:not(:disabled) {
+    background: #5329B5;
+    box-shadow: 0 4px 12px rgba(112,64,217,0.2);
+    transform: translateY(-1px);
+}
+
+.save-role-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.role-message {
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.role-message.success {
+    color: #138A55;
+}
+
+.role-message.error {
+    color: #DC3545;
+}
+
+/* =========================================
+   LOADING AND ERROR STATES
+========================================= */
+
+.details-state {
+    min-height: 260px;
+    background: white;
+    border: 1px solid #E7E0F2;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.details-state h3,
+.details-state h2 {
+    color: #29243C;
+    font-size: 17px;
+}
+
+.details-state p {
+    color: #716C80;
+    font-size: 13px;
+}
+
+.details-state button {
+    background: #7040D9;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.details-state-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #FFF0F0;
+    color: #D94848;
+    font-size: 22px;
+}
+
+.details-spinner {
+    width: 34px;
+    height: 34px;
+    border: 4px solid #EDE5FF;
+    border-top-color: #7040D9;
+    border-radius: 50%;
+    animation: details-spin 0.8s linear infinite;
+}
+
+@keyframes details-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .user-details-container {
+        padding: 16px;
+    }
+
+    .user-details-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .user-details-container {
+        padding: 14px;
+    }
+
+    .user-profile-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 25px;
+    }
+
+    .profile-main-info h1 {
+        font-size: 20px;
+    }
+
+    .profile-status {
+        margin-top: 5px;
+    }
+
+    .user-details-stats,
+    .details-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-section {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+   SHORT DESKTOP SCREEN OPTIMIZATION
+========================================= */
+
+@media (min-width: 1101px) and (max-height: 950px) {
+    .user-details-container {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .back-button {
+        margin-bottom: 9px;
+    }
+
+    .user-profile-card {
+        min-height: 95px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+    }
+
+    .user-details-stats {
+        margin-bottom: 12px;
+    }
+
+    .details-section {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+    }
+
+    .details-section-heading {
+        margin-bottom: 12px;
+        padding-bottom: 9px;
+    }
+
+    .details-info-grid {
+        row-gap: 10px;
+    }
+}
+
+
+/* ===== Fix unnecessary page scrolling ===== */
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-layout {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.user-details-container {
+    min-height: auto !important;
+    height: auto;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Compact vertical spacing */
+.back-button {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+}
+
+.user-profile-card {
+    min-height: 85px;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+}
+
+.profile-avatar {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+}
+
+.user-details-stats {
+    margin-bottom: 10px;
+    gap: 12px;
+}
+
+.details-stat-card {
+    min-height: 68px;
+    padding: 10px 14px;
+}
+
+.details-section {
+    padding: 12px 18px;
+    margin-bottom: 10px;
+}
+
+.details-section-heading {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.details-info-grid {
+    row-gap: 9px;
+}
+
+.role-option {
+    padding: 10px 12px;
+}
+
+.role-option.selected {
+    padding: 9px 11px;
+}
+
+.save-role-button {
+    margin-top: 10px;
+}

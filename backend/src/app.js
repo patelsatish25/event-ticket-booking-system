@@ -3,12 +3,14 @@ const cors = require('cors');
 const AuthRoutes = require('./routes/authRoutes')
 const EventRoutes = require("./routes/eventRoutes");
 const BookingRoutes = require('./routes/bookingRoutes');
+const UserRouter = require('./routes/UserRoutes');
 
 
 const app=express()
 app.use(cors())
 app.use(express.json())
 app.use("/api/auth",AuthRoutes)
+app.use("/api/users", UserRouter);
 app.use("/api/events", EventRoutes);
 
 app.use("/api/bookings", BookingRoutes);

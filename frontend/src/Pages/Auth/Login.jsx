@@ -4,12 +4,16 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../../services/authService";
 import "./Login.css";
+import { useContext } from "react";
+import { AuthContext } from "../../Context/AuthContext";
 
 function Login() {
     const navigate = useNavigate();
 
     const [apiError, setApiError] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
+
+    const {login:setLogin}=useContext(AuthContext)
 
     const {
         register,
@@ -24,12 +28,8 @@ function Login() {
         try {
             const response = await loginUser(formData);
 
-            // Store authentication details
-            localStorage.setItem("token", response.data.token);
-            localStorage.setItem(
-                "user",
-                JSON.stringify(response.data.user)
-            );
+            
+            setLogin(response.data.user,response.data.token)
 
             setSuccessMessage("Login successful! Redirecting...");
 

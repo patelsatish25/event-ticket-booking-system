@@ -1,0 +1,79 @@
+.navbar {
+    height: 70px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeaf3;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #24113f;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7c3aed;
+    color: white;
+    border-radius: 8px;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar-links a {
+    color: #625c70;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: #7c3aed;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #302a42;
+    font-size: 14px;
+}
+
+.navbar-user button {
+    padding: 9px 17px;
+    border: none;
+    border-radius: 6px;
+    background: #6d28d9;
+    color: white;
+    cursor: pointer;
+}
+
+.navbar-user button:hover {
+    background: #5b21b6;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 12px 4%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar-links {
+        gap: 15px;
+    }
+}

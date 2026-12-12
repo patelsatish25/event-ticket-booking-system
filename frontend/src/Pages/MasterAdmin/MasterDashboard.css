@@ -1,0 +1,312 @@
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.master-dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #F4F2FA;
+}
+
+/* ==============================
+   STATISTICS
+============================== */
+
+.master-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.master-stat-card {
+    width: 100%;
+    min-height: 100px;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #E7E0F2;
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 3px 12px rgba(48, 30, 85, 0.04);
+    transition: 0.2s;
+}
+
+.master-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(48, 30, 85, 0.08);
+}
+
+.master-stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.master-stat-icon.purple {
+    background: #EDE5FF;
+    color: #7040D9;
+}
+
+.master-stat-icon.green {
+    background: #DDF7EA;
+    color: #138A55;
+}
+
+.master-stat-icon.orange {
+    background: #FFF0DF;
+    color: #D97706;
+}
+
+.master-stat-card span {
+    color: #777187;
+    font-size: 13px;
+}
+
+.master-stat-card h2 {
+    color: #25213A;
+    font-size: 26px;
+    margin: 7px 0 0;
+}
+
+/* ==============================
+   USER MANAGEMENT
+============================== */
+
+.user-management {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.user-management-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user-management-heading h2 {
+    color: #25213A;
+    font-size: 22px;
+    margin: 0 0 7px;
+}
+
+.user-management-heading p {
+    color: #777187;
+    font-size: 13px;
+    margin: 0;
+}
+
+.user-count {
+    background: #E9DEFF;
+    color: #6332C5;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==============================
+   SEARCH AND FILTER
+============================== */
+
+.user-toolbar {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.user-toolbar input,
+.user-toolbar select {
+    height: 46px;
+    box-sizing: border-box;
+    border: 1px solid #DED6EB;
+    background: #FFFFFF;
+    color: #25213A;
+    border-radius: 9px;
+    padding: 0 14px;
+    font-size: 13px;
+    outline: none;
+}
+
+.user-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-toolbar select {
+    width: 190px;
+}
+
+.user-toolbar input:focus,
+.user-toolbar select:focus {
+    border-color: #8050E8;
+    box-shadow: 0 0 0 3px rgba(128, 80, 232, 0.12);
+}
+
+/* ==============================
+   USERS TABLE
+============================== */
+
+.users-table-container {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E7E0F2;
+    border-radius: 13px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(48, 30, 85, 0.04);
+}
+
+.users-table {
+    width: 100% !important;
+    min-width: 850px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.users-table th {
+    background: #EDE7F8;
+    color: #4E3B70;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 18px 20px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.users-table td {
+    padding: 17px 20px;
+    border-top: 1px solid #EEEAF4;
+    color: #625C70;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.users-table tbody tr:hover {
+    background: #FAF8FF;
+}
+
+/* User name */
+
+.user-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #29213E;
+}
+
+.user-table-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    background: #E9DEFF;
+    color: #7040D9;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+/* Role badges */
+
+.role-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #EDE5FF;
+    color: #6332C5;
+}
+
+.role-badge.admin {
+    background: #FFF0DF;
+    color: #B96809;
+}
+
+.role-badge.master_admin {
+    background: #DDF7EA;
+    color: #138A55;
+}
+
+/* View button */
+
+.view-user-btn {
+    background: #E9DEFF;
+    color: #6332C5;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.view-user-btn:hover {
+    background: #7040D9;
+    color: #FFFFFF;
+}
+
+/* Loading and empty messages */
+
+.table-message {
+    text-align: center;
+    padding: 35px !important;
+    color: #777187 !important;
+}
+
+.table-message button {
+    background: #7040D9;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+    .master-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .master-dashboard-container {
+        padding: 18px 14px;
+    }
+
+    .master-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .user-management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .user-toolbar {
+        flex-direction: column;
+    }
+
+    .user-toolbar select {
+        width: 100%;
+    }
+}
