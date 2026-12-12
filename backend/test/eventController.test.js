@@ -11,7 +11,7 @@ const Booking = require("../src/Model/Booking");
 
 let adminToken;
 let userToken;
-
+let adminId;
 beforeAll(async () => {
     await mongoose.connect(process.env.TEST_MONGO_URI, {
         serverSelectionTimeoutMS: 10000,
@@ -30,13 +30,15 @@ beforeEach(async () => {
         password: "password123",
         role: "admin"
     });
-
+    adminId= admin._id;
     // Create normal user
     await User.create({
         name: "Normal User",
         email: "user@example.com",
         password: "password123",
-        role: "user"
+        role: "user",
+        
+
     });
 
     // Generate tokens
@@ -68,7 +70,8 @@ describe("POST /api/events", () => {
         category: "conference",
         date: "2027-05-20T10:00:00.000Z",
         price: 500,
-        totalSeats: 200
+        totalSeats: 200,
+        createdBy:adminId
     };
 
     test("should create event successfully for admin", async () => {
@@ -114,7 +117,8 @@ describe("POST /api/events", () => {
     test("should reject duplicate event code", async () => {
         await Event.create({
             ...eventData,
-            availableSeats: eventData.totalSeats
+            availableSeats: eventData.totalSeats,
+            createdBy: adminId
         });
 
         const response = await request(app)
@@ -177,7 +181,8 @@ describe("GET /api/events", () => {
                 date: new Date(Date.now() + 86400000),
                 price: 500,
                 totalSeats: 200,
-                availableSeats: 200
+                availableSeats: 200,
+                createdBy:adminId
             },
             {
                 eventCode: "EVT002",
@@ -187,7 +192,8 @@ describe("GET /api/events", () => {
                 date: new Date(Date.now() + 172800000),
                 price: 1000,
                 totalSeats: 300,
-                availableSeats: 300
+                availableSeats: 300,
+                createdBy:adminId
             },
             {
                 eventCode: "EVT003",
@@ -197,7 +203,8 @@ describe("GET /api/events", () => {
                 date: new Date(Date.now() - 86400000),
                 price: 300,
                 totalSeats: 100,
-                availableSeats: 0
+                availableSeats: 0,
+                createdBy:adminId
             }
         ]);
     });
@@ -257,7 +264,8 @@ describe("GET /api/events/search", () => {
                 date: new Date(Date.now() + 86400000),
                 price: 500,
                 totalSeats: 200,
-                availableSeats: 200
+                availableSeats: 200,
+                 createdBy:adminId
             },
             {
                 eventCode: "EVT102",
@@ -267,7 +275,8 @@ describe("GET /api/events/search", () => {
                 date: new Date(Date.now() + 172800000),
                 price: 1000,
                 totalSeats: 300,
-                availableSeats: 300
+                availableSeats: 300,
+                 createdBy:adminId
             },
             {
                 eventCode: "EVT103",
@@ -277,7 +286,8 @@ describe("GET /api/events/search", () => {
                 date: new Date(Date.now() + 259200000),
                 price: 300,
                 totalSeats: 100,
-                availableSeats: 100
+                availableSeats: 100,
+                 createdBy:adminId
             }
         ]);
     });
@@ -373,7 +383,8 @@ describe("PUT /api/events/:id", () => {
             date: new Date(Date.now() + 86400000),
             price: 500,
             totalSeats: 200,
-            availableSeats: 200
+            availableSeats: 200,
+            createdBy:adminId
         });
     });
 
@@ -453,7 +464,8 @@ let user;
         date: new Date(Date.now() + 86400000),
         price: 500,
         totalSeats: 200,
-        availableSeats: 200
+        availableSeats: 200,
+        createdBy: adminId
     });
 });
 
@@ -609,7 +621,8 @@ describe("POST /api/events/:id/add-seats", () => {
             date: new Date(Date.now() + 86400000),
             price: 500,
             totalSeats: 200,
-            availableSeats: 150
+            availableSeats: 150,
+            createdBy: adminId
         });
     });
 

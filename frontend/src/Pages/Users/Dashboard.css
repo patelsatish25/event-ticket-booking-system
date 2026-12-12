@@ -464,3 +464,132 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================
+   GLOBAL TEXT READABILITY
+========================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #29243c;
+}
+
+/* Dashboard headings */
+
+.welcome-tag {
+    font-size: 13px;
+}
+
+.welcome-section h1 {
+    font-size: 30px;
+}
+
+.welcome-section p {
+    font-size: 15px;
+}
+
+/* Statistics */
+
+.stat-card span {
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+}
+
+/* Section headings */
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading p {
+    font-size: 15px;
+}
+
+.event-count {
+    font-size: 14px;
+}
+
+/* Search and filters */
+
+.search-box input {
+    font-size: 15px;
+}
+
+.event-filters select {
+    font-size: 15px;
+}
+
+/* Event cards */
+
+.event-category {
+    font-size: 12px;
+}
+
+.event-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.event-info span {
+    font-size: 15px;
+}
+
+.event-info p {
+    font-size: 14px;
+    color: #666;
+}
+
+.event-price small {
+    font-size: 13px;
+}
+
+.event-price strong {
+    font-size: 22px;
+}
+
+.event-card-footer button {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Empty state */
+
+.event-placeholder h2,
+.event-placeholder h3 {
+    font-size: 23px;
+}
+
+.event-placeholder p {
+    font-size: 15px;
+}
+
+.event-placeholder button {
+    font-size: 14px;
+}
+
+/* General form controls */
+
+button,
+input,
+select,
+textarea {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+}

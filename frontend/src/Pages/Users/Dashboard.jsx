@@ -28,7 +28,8 @@ export default function Dashboard() {
 
             const response = await getEvents();
 
-            const eventData = response?.data?.data;
+            console.log(response)
+            const eventData = response?.data;
 
             setEvents(Array.isArray(eventData) ? eventData : []);
 

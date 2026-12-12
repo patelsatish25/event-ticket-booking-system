@@ -6,6 +6,8 @@ import MasterDashboard from "./Pages/MasterAdmin/MasterDashboard";
 import Dashboard from "./Pages/Users/Dashboard";
 import UserDetails from "./Pages/MasterAdmin/UserDetails";
 import ProtectedRoute from "./Pages/Routes/ProtectedRoute";
+import EventManagement from "./Pages/Admin/EventManagemnt";
+import EventDetails from "./Pages/Users/EventDetails";
 
 export default function App() {
     return (
@@ -14,8 +16,11 @@ export default function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route element={<ProtectedRoute/>}>
-               <Route path="/dashboard" element={<Dashboard />} />
 
+               <Route path="/dashboard" element={<Dashboard />} />
+               <Route path="/EventDetails/:id"  element={<EventDetails/>}/>
+                   
+                   <Route path="/events/manage" element={<EventManagement/>}/>   
                    <Route element={<MasterAdminRoute />}>
                             <Route
                                 path="/master-admin"

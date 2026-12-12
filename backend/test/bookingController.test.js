@@ -44,6 +44,12 @@ describe("POST /api/events/:id/book", () => {
             { id: user._id, role: user.role },
             process.env.JWT_SECRET
         );
+        const admin = await User.create({
+    name: "Admin User",
+    email: "admin@example.com",
+    password: "password123",
+    role: "admin"
+});
 
         event = await Event.create({
             eventCode: "EVT401",
@@ -53,7 +59,8 @@ describe("POST /api/events/:id/book", () => {
             date: new Date(Date.now() + 86400000),
             price: 500,
             totalSeats: 200,
-            availableSeats: 200
+            availableSeats: 200,
+            createdBy: admin._id
         });
     });
 
@@ -204,7 +211,12 @@ describe("GET /api/bookings/me", () => {
             { id: user._id, role: user.role },
             process.env.JWT_SECRET
         );
-
+const admin = await User.create({
+    name: "Admin User",
+    email: "admin@example.com",
+    password: "password123",
+    role: "admin"
+});
         event = await Event.create({
             eventCode: "EVT601",
             name: "Music Concert",
@@ -213,7 +225,8 @@ describe("GET /api/bookings/me", () => {
             date: new Date(Date.now() + 86400000),
             price: 500,
             totalSeats: 200,
-            availableSeats: 200
+            availableSeats: 200,
+             createdBy: admin._id
         });
     });
 
@@ -318,7 +331,12 @@ describe("POST /api/bookings/:id/cancel", () => {
             { id: anotherUser._id, role: anotherUser.role },
             process.env.JWT_SECRET
         );
-
+const admin = await User.create({
+    name: "Admin User",
+    email: "admin@example.com",
+    password: "password123",
+    role: "admin"
+});
         event = await Event.create({
             eventCode: "EVT701",
             name: "Music Concert",
@@ -327,7 +345,8 @@ describe("POST /api/bookings/:id/cancel", () => {
             date: new Date(Date.now() + 86400000),
             price: 500,
             totalSeats: 200,
-            availableSeats: 198
+            availableSeats: 198,
+             createdBy: admin._id
         });
 
         booking = await Booking.create({

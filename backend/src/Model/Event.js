@@ -51,6 +51,11 @@ const eventSchema = new mongoose.Schema(
             required: true,
             min: [0, "Available seats cannot be negative"],
            
+        },
+          createdBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true
         }
     },
     {

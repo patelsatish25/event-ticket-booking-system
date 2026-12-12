@@ -40,7 +40,7 @@ export default function Sidebar() {
                         <span>▦</span> Overview
                     </NavLink>
 
-                    <NavLink to="/admin/events" className="sidebar-link">
+                    <NavLink to="/events/manage" className="sidebar-link">
                         <span>◈</span> Event Management
                     </NavLink>
                 </div>
