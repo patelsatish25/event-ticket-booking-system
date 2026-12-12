@@ -53,7 +53,8 @@ const signup = async (req, res) => {
         if (error.code === 11000) {
             return res.status(409).json({
                 success: false,
-                message: "Email already registered"
+                message: "Email already registered",
+                email:"dublcate"
             });
         }
         

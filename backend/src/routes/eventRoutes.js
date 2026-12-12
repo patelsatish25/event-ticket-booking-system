@@ -22,5 +22,4 @@ EventRoutes.post(
 );
 
 
-
 module.exports = EventRoutes;

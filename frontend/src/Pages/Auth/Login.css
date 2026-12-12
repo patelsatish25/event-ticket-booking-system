@@ -1,0 +1,253 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    font-family: Arial, sans-serif;
+}
+
+/* Left Banner */
+
+.login-banner {
+    width: 50%;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 30%, #7947e8 0, transparent 35%),
+        radial-gradient(circle at 80% 75%, #4c1d95 0, transparent 40%),
+        linear-gradient(135deg, #17112f, #29134c 55%, #111827);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-banner::before,
+.login-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.login-banner::before {
+    width: 450px;
+    height: 450px;
+    top: 15%;
+    right: -180px;
+}
+
+.login-banner::after {
+    width: 300px;
+    height: 300px;
+    bottom: -100px;
+    left: -100px;
+}
+
+.banner-overlay {
+    min-height: 100vh;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: #7c3aed;
+    font-size: 23px;
+}
+
+.banner-content {
+    max-width: 480px;
+}
+
+.banner-tag {
+    color: #c4b5fd;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.banner-content h1 {
+    font-size: clamp(38px, 4vw, 55px);
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.banner-content p {
+    color: #d1d5db;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.banner-footer {
+    color: #c4b5fd;
+    font-size: 13px;
+}
+
+/* Right Login Section */
+
+.login-form-section {
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: #f8f7fc;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(30, 20, 60, 0.07);
+}
+
+.login-card h2 {
+    font-size: 30px;
+    color: #1f1735;
+    margin-bottom: 10px;
+}
+
+.login-subtitle {
+    color: #777487;
+    margin-bottom: 32px;
+    font-size: 14px;
+}
+
+/* Form */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #302a42;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dedbe8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Button */
+
+.login-card button {
+    width: 100%;
+    padding: 15px;
+    background: #6d28d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-card button:hover {
+    background: #5b21b6;
+}
+
+.login-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #777487;
+}
+
+.register-link a {
+    color: #6d28d9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .login-banner {
+        display: none;
+    }
+
+    .login-form-section {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .login-card {
+        padding: 30px 24px;
+    }
+}
+
+
+.api-message {
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.api-message.error {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.api-message.success {
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
