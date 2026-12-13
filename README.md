@@ -17,8 +17,6 @@ A full-stack web application for discovering upcoming events, booking and cancel
 
 ### 🎫 User Dashboard
 
-![User Details](screenshots/UserDetials.png)
-
 ![Event Details](screenshots/eventDetails.png)
 
 ![Book Tickets](screenshots/bookTikits.png)
@@ -42,6 +40,7 @@ A full-stack web application for discovering upcoming events, booking and cancel
 ![Master Admin Dashboard](screenshots/MasteradminDashboard.png)
 
 ![User Management](screenshots/UserManagemnt.png)
+![User Details](screenshots/UserDetials.png)
 ---
 
 ## ✨ Features
