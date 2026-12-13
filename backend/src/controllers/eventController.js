@@ -161,6 +161,26 @@ const getEvenetsbyUser=async(req,res)=>{
         });
     }
 }
+const  getEventDetails=async(req,res)=>{
+      const id=req.params.id;
+     try {
+        const events = await Event.findById(id)
+
+        return res.status(200).json({
+            success: true,
+            message: "events fetched successfully",
+            data: events
+        });
+
+    } catch (error) {
+        console.error("GET EVENTS ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+}
 const searchEvents = async (req, res) => {
     try {
         const {
@@ -492,4 +512,4 @@ const addSeats = async (req, res) => {
         });
     }
 };
-module.exports = { createEvent ,getUpcomingEvents,searchEvents,updateEvent,deleteEvent,addSeats,getEvenetsbyUser};
+module.exports = { createEvent ,getUpcomingEvents,searchEvents,updateEvent,deleteEvent,addSeats,getEvenetsbyUser,getEventDetails};

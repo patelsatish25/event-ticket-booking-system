@@ -9,64 +9,106 @@ export default function Navbar() {
     const navigate = useNavigate();
     const { user, logout } = useContext(AuthContext);
 
+    const isMasterAdmin = user?.role === "master_admin";
+    const isAdmin = user?.role === "admin";
+
     const handleLogout = () => {
         logout();
         navigate("/login", { replace: true });
     };
 
-    const isMasterAdmin = user?.role === "master_admin";
-    const isAdmin = user?.role === "admin";
+    const getHomeRoute = () => {
+        return isMasterAdmin
+            ? "/master-admin"
+            : isAdmin
+                ? "/admin"
+                : "/dashboard";
+    };
 
     return (
         <nav className="navbar">
 
+            {/* Logo */}
             <div
                 className="navbar-logo"
-                onClick={() => navigate(
-                    isMasterAdmin
-                        ? "/master-admin"
-                        : isAdmin
-                            ? "/admin"
-                            : "/dashboard"
-                )}
+                onClick={() => navigate(getHomeRoute())}
             >
                 <span className="brand-icon">E</span>
                 EventHub
             </div>
 
+            {/* Navigation Links */}
             <div className="navbar-links">
 
-                {/* Common links */}
-                <NavLink to="/dashboard">
+                {/* Common Links */}
+                <NavLink
+                    to="/dashboard"
+                    end
+                    className={({ isActive }) =>
+                        isActive ? "active" : ""
+                    }
+                >
                     Dashboard
                 </NavLink>
 
-                <NavLink to="/my-bookings">
+                <NavLink
+                    to="/events"
+                    className={({ isActive }) =>
+                        isActive ? "active" : ""
+                    }
+                >
+                    Discover Events
+                </NavLink>
+
+                <NavLink
+                    to="/my-bookings"
+                    className={({ isActive }) =>
+                        isActive ? "active" : ""
+                    }
+                >
                     My Bookings
                 </NavLink>
 
-                {/* Admin links */}
+                {/* Admin Links */}
                 {(isAdmin || isMasterAdmin) && (
                     <>
-                        <NavLink to="/admin">
+                        <NavLink
+                            to="/admin"
+                            end
+                            className={({ isActive }) =>
+                                isActive ? "active" : ""
+                            }
+                        >
                             Admin Dashboard
                         </NavLink>
 
-                        <NavLink to="/admin/events">
+                        <NavLink
+                            to="/admin/events"
+                            className={({ isActive }) =>
+                                isActive ? "active" : ""
+                            }
+                        >
                             Manage Events
                         </NavLink>
                     </>
                 )}
 
-                {/* Master Admin links */}
+                {/* Master Admin */}
                 {isMasterAdmin && (
-                    <NavLink to="/master-admin">
+                    <NavLink
+                        to="/master-admin"
+                        end
+                        className={({ isActive }) =>
+                            isActive ? "active" : ""
+                        }
+                    >
                         Master Admin
                     </NavLink>
                 )}
 
             </div>
 
+            {/* User Details */}
             <div className="navbar-user">
 
                 <div className="user-info">
@@ -75,7 +117,7 @@ export default function Navbar() {
                     </span>
 
                     <span className="user-role">
-                        {user?.role?.replace("_", " ")}
+                        {user?.role?.replace("_", " ") || "User"}
                     </span>
                 </div>
 

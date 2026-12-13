@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import Sidebar from "../../Components/Sidebar";
 import Header from "../../Components/Header";
-import { getEvents } from "../../services/event";
+import { searchEvents } from "../../services/event";
 
 import "./Dashboard.css";
 
@@ -14,72 +14,106 @@ export default function Dashboard() {
     const [events, setEvents] = useState([]);
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("");
+
+    const [minPrice, setMinPrice] = useState(1);
+    const [maxPrice, setMaxPrice] = useState(200);
+
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    // Fetch events when dashboard loads
-    useEffect(() => {
-        fetchEvents();
-    }, []);
-
-    // Fetch events from backend
-    const fetchEvents = async () => {
+    // Fetch events using backend search API
+    const fetchEvents = async (filters = {}) => {
         try {
             setLoading(true);
+            setError("");
 
-            const response = await getEvents();
+            const response = await searchEvents({
+                name: filters.name ?? search,
+                category: filters.category ?? category,
+                minPrice: filters.minPrice ?? minPrice,
+                maxPrice: filters.maxPrice ?? maxPrice
+            });
 
-            console.log(response)
-            const eventData = response?.data;
+            const eventData =
+                response.data.data ??
+                response.data.events ??
+                response.data;
 
             setEvents(Array.isArray(eventData) ? eventData : []);
 
         } catch (err) {
-            console.error("Fetch events error:", err);
-
-            // Show empty state if API fails
+            console.error("Search events error:", err);
             setEvents([]);
-
+            setError(
+                err.response?.data?.message ||
+                "Unable to fetch events."
+            );
         } finally {
             setLoading(false);
         }
     };
 
-    // Search and category filtering
-    const filteredEvents = events.filter((event) => {
-        const searchValue = search.toLowerCase();
+    // Load default events with price range 1 to 200
+    useEffect(() => {
+        fetchEvents({
+            name: "",
+            category: "",
+            minPrice: 1,
+            maxPrice: 200
+        });
+    }, []);
 
-        const matchesSearch =
-            event.name?.toLowerCase().includes(searchValue) ||
-            event.venue?.toLowerCase().includes(searchValue);
+    // Apply filters
+    const handleSearch = (e) => {
+        e.preventDefault();
 
-        const matchesCategory =
-            !category || event.category === category;
+        if (
+            minPrice === "" ||
+            maxPrice === "" ||
+            Number(minPrice) < 0 ||
+            Number(maxPrice) < Number(minPrice)
+        ) {
+            setError("Please enter a valid price range.");
+            return;
+        }
 
-        return matchesSearch && matchesCategory;
-    });
+        fetchEvents({
+            name: search.trim(),
+            category,
+            minPrice: Number(minPrice),
+            maxPrice: Number(maxPrice)
+        });
+    };
 
-    // Clear filters
+    // Reset filters to default values
     const clearFilters = () => {
         setSearch("");
         setCategory("");
+        setMinPrice(1);
+        setMaxPrice(200);
+
+        fetchEvents({
+            name: "",
+            category: "",
+            minPrice: 1,
+            maxPrice: 200
+        });
     };
 
     return (
         <div className="app-layout">
 
-            {/* Sidebar */}
             <Sidebar />
 
             <div className="main-layout">
 
-                {/* Header */}
                 <Header title="Discover Events" />
 
                 <main className="dashboard-container">
 
-                    {/* Events Section */}
                     <section className="events-section">
 
+                        {/* Section Heading */}
                         <div className="section-heading">
                             <div>
                                 <h2>Explore Events</h2>
@@ -89,106 +123,154 @@ export default function Dashboard() {
                             </div>
 
                             <span className="event-count">
-                                {filteredEvents.length} Events Found
+                                {events.length} Events Found
                             </span>
                         </div>
 
-                        {/* Search and Category Filter */}
-                        <div className="event-filters">
+                        {/* Event Filters */}
+                        <form
+                            className="event-filter-panel"
+                            onSubmit={handleSearch}
+                        >
 
-                            <div className="search-box">
-                                <span>⌕</span>
+                            <div className="event-filter-row">
 
-                                <input
-                                    type="text"
-                                    placeholder="Search by event name or venue..."
-                                    value={search}
-                                    onChange={(e) =>
-                                        setSearch(e.target.value)
-                                    }
-                                />
-                            </div>
+                                {/* Event Name */}
+                                <div className="event-filter-field event-name-filter">
+                                    <label>Event Name</label>
 
-                            <select
-                                value={category}
-                                onChange={(e) =>
-                                    setCategory(e.target.value)
-                                }
-                            >
-                                <option value="">All Categories</option>
-                                <option value="concert">Concert</option>
-                                <option value="conference">Conference</option>
-                                <option value="sports">Sports</option>
-                                <option value="theatre">Theatre</option>
-                            </select>
-
-                        </div>
-
-                        {/* Event Display: Only one state at a time */}
-
-                        {loading ? (
-
-                            /* Loading State */
-                            <div className="event-placeholder">
-                                <div className="loading-spinner"></div>
-
-                                <h3>Loading Events</h3>
-
-                                <p>
-                                    Discovering exciting experiences for you...
-                                </p>
-                            </div>
-
-                        ) : events.length === 0 ? (
-
-                            /* No Events Available */
-                            <div className="event-placeholder">
-
-                                <div className="placeholder-icon">
-                                    🎟️
+                                    <input
+                                        type="text"
+                                        placeholder="Search by event name..."
+                                        value={search}
+                                        onChange={(e) =>
+                                            setSearch(e.target.value)
+                                        }
+                                    />
                                 </div>
 
-                                <h2>No Events Available</h2>
+                                {/* Category */}
+                                <div className="event-filter-field">
+                                    <label>Category</label>
 
-                                <p>
-                                    There are no upcoming events right now.
-                                    New experiences will appear here when available.
-                                </p>
+                                    <select
+                                        value={category}
+                                        onChange={(e) =>
+                                            setCategory(e.target.value)
+                                        }
+                                    >
+                                        <option value="">All Categories</option>
+                                        <option value="concert">Concert</option>
+                                        <option value="conference">Conference</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="theatre">Theatre</option>
+                                    </select>
+                                </div>
 
-                                <button onClick={fetchEvents}>
-                                    Refresh Events ↻
+                            </div>
+
+                            {/* Price Range */}
+                            <div className="event-price-filter">
+
+                                <label>Price Range (₹)</label>
+
+                                <div className="price-inputs">
+
+                                    <div>
+                                        <span>Min Price</span>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            value={minPrice}
+                                            onChange={(e) =>
+                                                setMinPrice(e.target.value)
+                                            }
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <span>Max Price</span>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            value={maxPrice}
+                                            onChange={(e) =>
+                                                setMaxPrice(e.target.value)
+                                            }
+                                        />
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            {/* Filter Buttons */}
+                            <div className="event-filter-actions">
+
+                                <button
+                                    type="button"
+                                    className="clear-filter-btn"
+                                    onClick={clearFilters}
+                                >
+                                    Clear Filters
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    className="apply-filter-btn"
+                                    disabled={loading}
+                                >
+                                    {loading ? "Searching..." : "Apply Filters"}
                                 </button>
 
                             </div>
 
-                        ) : filteredEvents.length === 0 ? (
+                        </form>
 
-                            /* No Search Results */
+                        {/* Event Results */}
+                        {loading ? (
+
                             <div className="event-placeholder">
+                                <div className="loading-spinner"></div>
+                                <h3>Loading Events</h3>
+                                <p>Finding events for you...</p>
+                            </div>
 
+                        ) : error ? (
+
+                            <div className="event-placeholder">
+                                <h3>Something went wrong</h3>
+                                <p>{error}</p>
+
+                                <button onClick={() => fetchEvents()}>
+                                    Try Again
+                                </button>
+                            </div>
+
+                        ) : events.length === 0 ? (
+
+                            <div className="event-placeholder">
                                 <div className="placeholder-icon">
-                                    🔎
+                                    🎟️
                                 </div>
 
                                 <h2>No Matching Events</h2>
 
                                 <p>
-                                    We couldn't find events matching your search.
-                                    Try a different keyword or category.
+                                    No events found for the selected filters.
+                                    Try changing your search or price range.
                                 </p>
 
                                 <button onClick={clearFilters}>
                                     Clear Filters
                                 </button>
-
                             </div>
 
                         ) : (
 
-                            /* Event Cards */
                             <div className="events-grid">
 
-                                {filteredEvents.map((event) => (
+                                {events.map((event) => (
 
                                     <div
                                         className="event-card"
@@ -236,7 +318,6 @@ export default function Dashboard() {
 
                                                 <div className="event-price">
                                                     <small>Starting from</small>
-
                                                     <strong>
                                                         ₹{event.price}
                                                     </strong>
@@ -245,7 +326,7 @@ export default function Dashboard() {
                                                 <button
                                                     onClick={() =>
                                                         navigate(
-                                                            `/events/${event._id}`
+                                                            `/Event/${event._id}`
                                                         )
                                                     }
                                                 >

@@ -593,3 +593,169 @@ textarea {
         font-size: 21px;
     }
 }
+
+/* Event Filter Panel */
+
+.event-filter-panel {
+    background: #ffffff;
+    border: 1px solid #e9e4f1;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.event-filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+}
+
+.event-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.event-filter-field label,
+.event-price-filter > label {
+    color: #38334e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.event-filter-field input,
+.event-filter-field select,
+.price-inputs input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #ded9e9;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #29253e;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.event-filter-field input:focus,
+.event-filter-field select:focus,
+.price-inputs input:focus {
+    border-color: #9500ed;
+    box-shadow: 0 0 0 3px rgba(149, 0, 237, 0.08);
+}
+
+/* Price Range */
+
+.event-price-filter {
+    margin-top: 20px;
+}
+
+.price-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.price-inputs div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.price-inputs span {
+    color: #858196;
+    font-size: 12px;
+}
+
+.event-filter-panel {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid #e9e4f1;
+    border-radius: 10px;
+}
+
+.event-filter-row {
+    display: contents;
+}
+
+.event-filter-field {
+    flex: 1;
+    min-width: 130px;
+    gap: 5px;
+}
+
+.event-name-filter {
+    flex: 2;
+}
+
+.event-filter-field label,
+.event-price-filter > label {
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.event-filter-field input,
+.event-filter-field select,
+.price-inputs input {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 12px;
+}
+
+.event-price-filter {
+    flex: 1.5;
+    min-width: 220px;
+    margin: 0;
+}
+
+.price-inputs {
+    display: flex;
+    gap: 8px;
+    margin-top: 3px;
+}
+
+.price-inputs div {
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+.price-inputs span {
+    font-size: 10px;
+}
+
+.event-filter-actions {
+    display: flex;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    flex-shrink: 0;
+}
+
+.clear-filter-btn,
+.apply-filter-btn {
+    padding: 10px 12px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+@media (max-width: 950px) {
+    .event-filter-panel {
+        flex-wrap: wrap;
+    }
+
+    .event-name-filter {
+        flex: 2;
+    }
+
+    .event-filter-actions {
+        margin-left: auto;
+    }
+}

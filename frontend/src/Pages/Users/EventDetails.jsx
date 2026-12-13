@@ -1,10 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 
 import { getEventDetails, bookEvent } from "../../services/event";
 
 import "./EventDetails.css";
+import Sidebar from "../../Components/Sidebar";
+import Header from "../../Components/Header";
 
 export default function EventDetails() {
     const { id } = useParams();
@@ -19,7 +21,7 @@ export default function EventDetails() {
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
-    // Fetch event details
+    // Fetch Event Details
     const fetchEventDetails = async () => {
         try {
             setLoading(true);
@@ -27,7 +29,8 @@ export default function EventDetails() {
 
             const response = await getEventDetails(id);
 
-            setEvent(response.data.data || response.data);
+            setEvent(response.data?.data ?? response.data);
+
         } catch (err) {
             setError(
                 err.response?.data?.message ||
@@ -42,15 +45,39 @@ export default function EventDetails() {
         fetchEventDetails();
     }, [id]);
 
-    // Calculate total price
-    const totalPrice = event ? Number(event.price) * Number(tickets) : 0;
+    // Derived Values
+    const totalPrice = event
+        ? Number(event.price) * Number(tickets || 0)
+        : 0;
 
-    // Check event date
     const isPastEvent = event
-        ? new Date(event.date) <= new Date()
+        ? new Date(event.date).getTime() <= Date.now()
         : false;
 
-    // Book tickets
+    // Handle Ticket Quantity
+    const handleQuantityChange = (value) => {
+        setTickets(value);
+        setError("");
+        setMessage("");
+    };
+
+    const decreaseTickets = () => {
+        const quantity = Number(tickets);
+
+        if (quantity > 1) {
+            handleQuantityChange(quantity - 1);
+        }
+    };
+
+    const increaseTickets = () => {
+        const quantity = Number(tickets);
+
+        if (quantity < event.availableSeats) {
+            handleQuantityChange(quantity + 1);
+        }
+    };
+
+    // Book Tickets
     const handleBooking = async () => {
         setError("");
         setMessage("");
@@ -93,192 +120,313 @@ export default function EventDetails() {
         }
     };
 
-    // Loading
-    if (loading) {
-        return (
-            <div className="event-details-loading">
-                Loading event details...
-            </div>
-        );
-    }
-
-    // Event not found
-    if (!event) {
-        return (
-            <div className="event-details-error">
-                <h2>Event Not Found</h2>
-                <p>{error || "This event does not exist."}</p>
-
-                <button onClick={() => navigate(-1)}>
-                    Go Back
-                </button>
-            </div>
-        );
-    }
-
     return (
-        <div className="event-details-page">
+        <div className="event-layout">
 
-            {/* Header */}
-            <div className="event-details-header">
-                <button
-                    className="event-back-btn"
-                    onClick={() => navigate(-1)}
-                >
-                    ← Back
-                </button>
+            {/* Sidebar */}
+            <Sidebar />
 
-                <h2>Event Details</h2>
-            </div>
+            {/* Main Content */}
+            <div className="event-main">
 
-            {/* Event Banner */}
-            <div className="event-details-banner">
-                <span className="event-details-category">
-                    {event.category}
-                </span>
+                {/* Header */}
+                <Header title="Event Details" />
 
-                <div className="event-banner-icon">
-                    🎟️
-                </div>
-            </div>
-
-            <div className="event-details-content">
-
-                {/* Event Information */}
-                <div className="event-details-info">
-
-                    <h1>{event.name}</h1>
-
-                    <p className="event-details-code">
-                        Event Code: {event.eventCode}
-                    </p>
-
-                    <div className="event-detail-item">
-                        <span>📍</span>
-                        <div>
-                            <strong>Venue</strong>
-                            <p>{event.venue}</p>
-                        </div>
+                {loading ? (
+                    <div className="event-details-loading">
+                        Loading event details...
                     </div>
+                ) : !event ? (
+                    <div className="event-details-error">
+                        <h2>Event Not Found</h2>
+                        <p>{error || "This event does not exist."}</p>
 
-                    <div className="event-detail-item">
-                        <span>📅</span>
-                        <div>
-                            <strong>Date & Time</strong>
-                            <p>
-                                {new Date(event.date).toLocaleString(
-                                    "en-IN",
-                                    {
-                                        day: "numeric",
-                                        month: "long",
-                                        year: "numeric",
-                                        hour: "2-digit",
-                                        minute: "2-digit"
-                                    }
-                                )}
-                            </p>
-                        </div>
+                        <button onClick={() => navigate(-1)}>
+                            Go Back
+                        </button>
                     </div>
-
-                    <div className="event-detail-item">
-                        <span>🎫</span>
-                        <div>
-                            <strong>Available Seats</strong>
-                            <p>{event.availableSeats} seats available</p>
-                        </div>
-                    </div>
-
-                    <div className="event-detail-item">
-                        <span>💰</span>
-                        <div>
-                            <strong>Ticket Price</strong>
-                            <p>₹{event.price} per ticket</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Booking Section */}
-                <div className="event-booking-card">
-
-                    <h2>Book Your Tickets</h2>
-
-                    <p className="booking-subtitle">
-                        Select the number of tickets you want.
-                    </p>
-
-                    {message && (
-                        <div className="booking-success">
-                            {message}
-                        </div>
-                    )}
-
-                    {error && (
-                        <div className="booking-error">
-                            {error}
-                        </div>
-                    )}
-
-                    <div className="booking-form-group">
-                        <label>Number of Tickets</label>
-
-                        <input
-                            type="number"
-                            min="1"
-                            max={event.availableSeats}
-                            step="1"
-                            value={tickets}
-                            onChange={(e) => setTickets(e.target.value)}
-                            disabled={
-                                booking ||
-                                event.availableSeats <= 0 ||
-                                isPastEvent
-                            }
-                        />
-                    </div>
-
-                    <div className="booking-price-details">
-
-                        <div>
-                            <span>Price per ticket</span>
-                            <strong>₹{event.price}</strong>
-                        </div>
-
-                        <div>
-                            <span>Quantity</span>
-                            <strong>{tickets || 0}</strong>
-                        </div>
-
-                        <div className="booking-total">
-                            <span>Total Amount</span>
-                            <strong>₹{totalPrice}</strong>
-                        </div>
-
-                    </div>
+                ) : (
+                    /* Page Content */
+                    <main className="event-details-page">
 
                     <button
-                        className="book-ticket-btn"
-                        onClick={handleBooking}
-                        disabled={
-                            booking ||
-                            event.availableSeats <= 0 ||
-                            isPastEvent
-                        }
+                        type="button"
+                        className="event-back-btn"
+                        onClick={() => navigate("/dashboard")}
                     >
-                        {booking
-                            ? "Booking..."
-                            : isPastEvent
-                                ? "Event Expired"
-                                : event.availableSeats <= 0
-                                    ? "Sold Out"
-                                    : "Book Tickets"}
+                        ← Back to Events
                     </button>
 
-                    <p className="booking-note">
-                        Please check your ticket quantity before booking.
-                    </p>
+                    {/* Event Banner */}
+                    <section className="event-details-banner">
 
-                </div>
+                        <div className="event-banner-overlay"></div>
+
+                        <div className="event-banner-content">
+
+                            <span className="event-details-category">
+                                {event.category}
+                            </span>
+
+                            <h1>{event.name}</h1>
+
+                            <p>
+                                📍 {event.venue}
+                            </p>
+
+                        </div>
+
+                        <div className="event-banner-icon">
+                            🎟️
+                        </div>
+
+                    </section>
+
+                    {/* Event Content */}
+                    <div className="event-details-content">
+
+                        {/* Event Information */}
+                        <section className="event-details-info">
+
+                            <div className="event-section-heading">
+                                <div>
+                                    <h2>About This Event</h2>
+                                    <p>
+                                        All the important information about
+                                        this event.
+                                    </p>
+                                </div>
+
+                                <span className="event-status">
+                                    {isPastEvent ? "Expired" : "Upcoming"}
+                                </span>
+                            </div>
+
+                            <div className="event-info-card">
+
+                                <div className="event-info-heading">
+                                    <div>
+                                        <h3>{event.name}</h3>
+
+                                        <p className="event-details-code">
+                                            Event Code: {event.eventCode}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="event-info-grid">
+
+                                    <div className="event-detail-item">
+                                        <span className="event-detail-icon">
+                                            📍
+                                        </span>
+
+                                        <div>
+                                            <strong>Venue</strong>
+                                            <p>{event.venue}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="event-detail-item">
+                                        <span className="event-detail-icon">
+                                            📅
+                                        </span>
+
+                                        <div>
+                                            <strong>Date & Time</strong>
+
+                                            <p>
+                                                {new Date(event.date).toLocaleString(
+                                                    "en-IN",
+                                                    {
+                                                        day: "numeric",
+                                                        month: "long",
+                                                        year: "numeric",
+                                                        hour: "2-digit",
+                                                        minute: "2-digit"
+                                                    }
+                                                )}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="event-detail-item">
+                                        <span className="event-detail-icon">
+                                            🎫
+                                        </span>
+
+                                        <div>
+                                            <strong>Available Seats</strong>
+                                            <p>
+                                                {event.availableSeats} seats available
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="event-detail-item">
+                                        <span className="event-detail-icon">
+                                            💰
+                                        </span>
+
+                                        <div>
+                                            <strong>Ticket Price</strong>
+                                            <p>
+                                                ₹{event.price} per ticket
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            {/* Availability */}
+                            <div className="event-availability-card">
+
+                                <div>
+                                    <h3>Ticket Availability</h3>
+                                    <p>
+                                        {event.availableSeats > 0
+                                            ? "Tickets are currently available."
+                                            : "All tickets have been sold out."}
+                                    </p>
+                                </div>
+
+                                <strong>
+                                    {event.availableSeats}
+                                </strong>
+
+                            </div>
+
+                        </section>
+
+                        {/* Booking Section */}
+                        <aside className="event-booking-card">
+
+                            <div className="booking-card-heading">
+                                <h2>Book Your Tickets</h2>
+                                <p>
+                                    Select the number of tickets you want.
+                                </p>
+                            </div>
+
+                            {/* Success Message */}
+                            {message && (
+                                <div className="booking-success">
+                                    ✓ {message}
+                                </div>
+                            )}
+
+                            {/* Error Message */}
+                            {error && (
+                                <div className="booking-error">
+                                    {error}
+                                </div>
+                            )}
+
+                            {/* Ticket Quantity */}
+                            <div className="booking-form-group">
+
+                                <label>Number of Tickets</label>
+
+                                <div className="ticket-quantity-control">
+
+                                    <button
+                                        type="button"
+                                        onClick={decreaseTickets}
+                                        disabled={
+                                            booking ||
+                                            Number(tickets) <= 1 ||
+                                            isPastEvent
+                                        }
+                                    >
+                                        −
+                                    </button>
+
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        max={event.availableSeats}
+                                        step="1"
+                                        value={tickets}
+                                        onChange={(e) =>
+                                            handleQuantityChange(e.target.value)
+                                        }
+                                        disabled={
+                                            booking ||
+                                            event.availableSeats <= 0 ||
+                                            isPastEvent
+                                        }
+                                    />
+
+                                    <button
+                                        type="button"
+                                        onClick={increaseTickets}
+                                        disabled={
+                                            booking ||
+                                            Number(tickets) >= event.availableSeats ||
+                                            isPastEvent
+                                        }
+                                    >
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            {/* Price Details */}
+                            <div className="booking-price-details">
+
+                                <div>
+                                    <span>Price per ticket</span>
+                                    <strong>₹{event.price}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Quantity</span>
+                                    <strong>{tickets || 0}</strong>
+                                </div>
+
+                                <div className="booking-total">
+                                    <span>Total Amount</span>
+
+                                    <strong>
+                                        ₹{totalPrice.toLocaleString("en-IN")}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            {/* Booking Button */}
+                            <button
+                                className="book-ticket-btn"
+                                onClick={handleBooking}
+                                disabled={
+                                    booking ||
+                                    event.availableSeats <= 0 ||
+                                    isPastEvent
+                                }
+                            >
+                                {booking
+                                    ? "Booking..."
+                                    : isPastEvent
+                                        ? "Event Expired"
+                                        : event.availableSeats <= 0
+                                            ? "Sold Out"
+                                            : "Book Tickets"}
+                            </button>
+
+                            <p className="booking-note">
+                                Please check your ticket quantity before booking.
+                            </p>
+
+                        </aside>
+
+                    </div>
+
+                    </main>
+                )}
 
             </div>
 

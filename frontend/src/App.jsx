@@ -8,6 +8,7 @@ import UserDetails from "./Pages/MasterAdmin/UserDetails";
 import ProtectedRoute from "./Pages/Routes/ProtectedRoute";
 import EventManagement from "./Pages/Admin/EventManagemnt";
 import EventDetails from "./Pages/Users/EventDetails";
+import MyBookings from "./Pages/Users/MyBookings";
 
 export default function App() {
     return (
@@ -18,7 +19,8 @@ export default function App() {
                 <Route element={<ProtectedRoute/>}>
 
                <Route path="/dashboard" element={<Dashboard />} />
-               <Route path="/EventDetails/:id"  element={<EventDetails/>}/>
+                 <Route path="dashboard/Event/:id"  element={<EventDetails/>}/>
+               <Route path="/bookings"  element={<MyBookings/>}/>
                    
                    <Route path="/events/manage" element={<EventManagement/>}/>   
                    <Route element={<MasterAdminRoute />}>

@@ -26,7 +26,7 @@ export default function Sidebar() {
                     <span>⌂</span> Home
                 </NavLink>
 
-                <NavLink to="/my-bookings" className="sidebar-link">
+                <NavLink to="/bookings" className="sidebar-link">
                     <span>▣</span> My Bookings
                 </NavLink>
             </div>
@@ -36,9 +36,7 @@ export default function Sidebar() {
                 <div className="sidebar-section">
                     <p className="sidebar-label">MANAGEMENT</p>
 
-                    <NavLink to="/admin" className="sidebar-link">
-                        <span>▦</span> Overview
-                    </NavLink>
+                  
 
                     <NavLink to="/events/manage" className="sidebar-link">
                         <span>◈</span> Event Management
@@ -59,12 +57,7 @@ export default function Sidebar() {
                         <span>♙</span> User Management
                     </NavLink>
 
-                    <NavLink
-                        to="/master-admin/analytics"
-                        className="sidebar-link"
-                    >
-                        <span>▤</span> Analytics & Reports
-                    </NavLink>
+                    
                 </div>
             )}
 
@@ -72,9 +65,7 @@ export default function Sidebar() {
             <div className="sidebar-section">
                 <p className="sidebar-label">PERSONAL</p>
 
-                <NavLink to="/profile" className="sidebar-link">
-                    <span>♙</span> My Profile
-                </NavLink>
+               
             </div>
 
             <div className="sidebar-bottom">
