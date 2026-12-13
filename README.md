@@ -7,14 +7,41 @@ A full-stack web application for discovering upcoming events, booking and cancel
 
 ## 📸 Screenshots
 
-> **Note (Pending for Submission):** Application screenshots have not yet been added to this repository. Before final submission, capture and commit screenshots (for example inside a `screenshots/` folder) covering:
-![login](screenshort/login.png)
-> - User Dashboard (Upcoming Events, Search & Category/Price Filters)
-> - Event Details & Ticket Booking Modal
-> - My Bookings (Active Bookings, Booking History & Cancellation Modal)
-> - Admin Panel (Event Management, Create Event, Add Seats & Delete Event Modals)
-> - Master Admin Panel (User List, Role Filter & User Details / Role Management)
+### 🔐 Authentication
 
+![Login](screenshots/login.png)
+
+![Registration](screenshots/Signup.png)
+
+---
+
+### 🎫 User Dashboard
+
+![User Details](screenshots/UserDetials.png)
+
+![Event Details](screenshots/eventDetails.png)
+
+![Book Tickets](screenshots/bookTikits.png)
+
+![My Bookings](screenshots/mybookings.png)
+
+---
+
+### 🧑‍💼 Admin Dashboard
+
+![Admin Dashboard](screenshots/AdminDashboard.png)
+
+![Event Management](screenshots/eventManagemnt.png)
+
+![Create Events](screenshots/createEvents.png)
+
+---
+
+### 👑 Master Admin Dashboard
+
+![Master Admin Dashboard](screenshots/MasteradminDashboard.png)
+
+![User Management](screenshots/UserManagemnt.png)
 ---
 
 ## ✨ Features
