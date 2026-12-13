@@ -8,7 +8,7 @@ A full-stack web application for discovering upcoming events, booking and cancel
 ## 📸 Screenshots
 
 > **Note (Pending for Submission):** Application screenshots have not yet been added to this repository. Before final submission, capture and commit screenshots (for example inside a `screenshots/` folder) covering:
-> - Login & Signup pages
+![login](screenshort/login.png)
 > - User Dashboard (Upcoming Events, Search & Category/Price Filters)
 > - Event Details & Ticket Booking Modal
 > - My Bookings (Active Bookings, Booking History & Cancellation Modal)
