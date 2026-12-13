@@ -34,13 +34,43 @@ Add your application screenshots inside the `screenshots/` folder.
 
 ## ✨ Features
 
-### 👤 Authentication
+### 👤 Authentication & User Roles
+
 - User registration and login.
 - JWT-based authentication.
-- Role-based access control (User/Admin).
 - Protected routes and API endpoints.
-- Current user session synchronization using `/api/auth/me`.
-- Password hashing using bcryptjs.
+- Session synchronization using `/api/auth/me`.
+- Role-based access control with three roles:
+  - User
+  - Admin
+  - Master Admin
+
+### 🔑 Role-Based Permissions
+
+| Role | Permissions |
+|---|---|
+| **User** | Discover upcoming events, search and filter events, book tickets, view own bookings, and cancel eligible bookings. |
+| **Admin** | Create events, delete events, and update event seat availability. |
+| **Master Admin** | Manage user roles by assigning or changing user permissions and roles. |
+
+### 🧑‍💼 Admin Panel
+
+- Create new events with form validation.
+- View and manage created events.
+- Delete events.
+- Add seats to upcoming events.
+- View total, upcoming, and completed event counts.
+- Filter events by All, Upcoming, and Completed.
+- Display event status badges.
+- Disable Add Seats and Delete actions for completed events.
+- Pagination with 10 events per page.
+
+### 👑 Master Admin
+
+- View and manage user roles.
+- Assign Admin or User roles.
+- Change existing user roles.
+- Manage role-based access permissions.
 
 ### 🎫 User Dashboard
 - Display all upcoming events by default.
