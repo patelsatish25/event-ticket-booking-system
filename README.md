@@ -17,13 +17,24 @@ A full-stack web application for discovering upcoming events, booking and cancel
 
 ### 🎫 User Dashboard
 
+**Discover Events**
+
+![User Dashboard](screenshots/UserDashboard.png)
+
+**Event Details**
+
 ![Event Details](screenshots/eventDetails.png)
 
-![Book Tickets](screenshots/bookTikits.png)
+**My Bookings**
 
-![My Bookings](screenshots/mybookings.png)
+![Bookings](screenshots/bookings.png)
+
+**Cancel Tickets**
+
+![Cancel Tickets](screenshots/cancelTikits.png)
 
 ---
+
 
 ### 🧑‍💼 Admin Dashboard
 
