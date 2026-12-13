@@ -40,9 +40,10 @@ A full-stack web application for discovering upcoming events, booking and cancel
 
 ![Admin Dashboard](screenshots/AdminDashboard.png)
 
-![Event Management](screenshots/eventManagemnt.png)
 
 ![Create Events](screenshots/createEvents.png)
+
+![Event Management](screenshots/eventManagemnts.png)
 
 ---
 
