@@ -365,12 +365,16 @@ Co-authored-by: ChatGPT <chatgpt@users.noreply.github.com>"
 
 ## 👤 Author
 
-**Satish Patel**  
+**Satish Patel**
 
-Professional Details:
-Currently working as a Web Developer at Ishitva Robotics Systems.
-MCA Student - Gujarat University Department of Computer Science  
+MCA Student - Gujarat University, Department of Computer Science
+
+**Professional Details:**  
+Currently working as a **Web Developer at Ishitva Robotics Systems**.
+
 Email: patelshatish253@gmail.com  
-GitHub: [github.com/patelsatish25](https://github.com/patelsatish25)  
-Co-authored-by: ChatGPT <chatgpt@users.noreply.github.com>  
-Submitted as part of the **Incubyte Assessment** - AI Kata TDD Project.
+GitHub: [github.com/patelsatish25](https://github.com/patelsatish25)
+
+Co-authored-by: ChatGPT <chatgpt@satish.noreply.github.com>
+
+Submitted as part of the **Incubyte Assessment – AI Kata TDD Project**.
