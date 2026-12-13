@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Login from "./Pages/Auth/Login";
 import Signup from "./Pages/Auth/Signup";
 import MasterAdminRoute from "./Pages/Routes/MasterAdminRoute";
@@ -9,11 +9,13 @@ import ProtectedRoute from "./Pages/Routes/ProtectedRoute";
 import EventManagement from "./Pages/Admin/EventManagemnt";
 import EventDetails from "./Pages/Users/EventDetails";
 import MyBookings from "./Pages/Users/MyBookings";
+import NotFound from "./Pages/NotFound";
 
 export default function App() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/" element={<Navigate to="/login" replace />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route element={<ProtectedRoute/>}>
@@ -35,6 +37,8 @@ export default function App() {
                     />
                 </Route>
                 </Route>
+
+                 <Route path="*" element={<NotFound />} />
                
             </Routes>
         </BrowserRouter>

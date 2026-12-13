@@ -35,6 +35,7 @@ export default function EventManagement() {
     const [loading, setLoading] = useState(true);
 
     const [currentPage, setCurrentPage] = useState(1);
+    const [eventFilter, setEventFilter] = useState("all");
 
     const [showModal, setShowModal] = useState(false);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -49,6 +50,7 @@ export default function EventManagement() {
 
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
+    const [createError, setCreateError] = useState("");
 
     const {
         register,
@@ -59,13 +61,29 @@ export default function EventManagement() {
         defaultValues: initialValues
     });
 
-    // Pagination calculations
-    const totalPages = Math.ceil(events.length / EVENTS_PER_PAGE);
+    // Calculate event status using the event date and time
+    const now = new Date();
 
+    const upcomingEvents = events.filter(
+        (event) => new Date(event.date) >= now
+    );
+
+    const completedEvents = events.filter(
+        (event) => new Date(event.date) < now
+    );
+
+    const filteredEvents = events.filter((event) => {
+        const isUpcoming = new Date(event.date) >= now;
+        if (eventFilter === "upcoming") return isUpcoming;
+        if (eventFilter === "completed") return !isUpcoming;
+        return true;
+    });
+
+    // Pagination calculations for the selected filter
+    const totalPages = Math.ceil(filteredEvents.length / EVENTS_PER_PAGE);
     const indexOfLastEvent = currentPage * EVENTS_PER_PAGE;
     const indexOfFirstEvent = indexOfLastEvent - EVENTS_PER_PAGE;
-
-    const currentEvents = events.slice(
+    const currentEvents = filteredEvents.slice(
         indexOfFirstEvent,
         indexOfLastEvent
     );
@@ -99,22 +117,32 @@ export default function EventManagement() {
 
     // Keep current page valid after event changes
     useEffect(() => {
-        const newTotalPages = Math.ceil(events.length / EVENTS_PER_PAGE);
+        const newTotalPages = Math.ceil(filteredEvents.length / EVENTS_PER_PAGE);
 
         if (currentPage > newTotalPages && newTotalPages > 0) {
             setCurrentPage(newTotalPages);
         }
 
-        if (events.length === 0) {
+        if (filteredEvents.length === 0) {
             setCurrentPage(1);
         }
-    }, [events, currentPage]);
+    }, [filteredEvents.length, currentPage]);
 
+    // Automatically hide success message after 3 seconds
+useEffect(() => {
+    if (!message) return;
+
+    const timer = setTimeout(() => {
+        setMessage("");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+}, [message]);
     // Create event
     const onSubmit = async (data) => {
         try {
             setSaving(true);
-            setError("");
+            setCreateError("");
             setMessage("");
 
             const payload = {
@@ -134,7 +162,7 @@ export default function EventManagement() {
             await fetchEvents();
 
         } catch (err) {
-            setError(
+            setCreateError(
                 err.response?.data?.message || "Failed to create event"
             );
         } finally {
@@ -229,6 +257,7 @@ export default function EventManagement() {
         setShowModal(false);
         reset(initialValues);
         setError("");
+        setCreateError("");
     };
 
     // Close delete modal
@@ -246,6 +275,12 @@ export default function EventManagement() {
         setShowSeatsModal(false);
         setSelectedEvent(null);
         setSeats("");
+    };
+
+    // Change event status filter
+    const handleEventFilter = (filter) => {
+        setEventFilter(filter);
+        setCurrentPage(1);
     };
 
     // Pagination navigation
@@ -273,6 +308,7 @@ export default function EventManagement() {
                     onClick={() => {
                         reset(initialValues);
                         setError("");
+                        setCreateError("");
                         setShowModal(true);
                     }}
                 >
@@ -296,16 +332,50 @@ export default function EventManagement() {
                 </div>
             )}
 
+            {/* Event Summary Cards */}
+            <div className="event-summary-grid">
+                <div className="event-summary-card">
+                    <span className="event-summary-label">Total Events</span>
+                    <strong>{events.length}</strong>
+                    <small>All created events</small>
+                </div>
+
+                <div className="event-summary-card upcoming-summary">
+                    <span className="event-summary-label">Upcoming Events</span>
+                    <strong>{upcomingEvents.length}</strong>
+                    <small>Events yet to happen</small>
+                </div>
+
+                <div className="event-summary-card completed-summary">
+                    <span className="event-summary-label">Completed Events</span>
+                    <strong>{completedEvents.length}</strong>
+                    <small>Events that have ended</small>
+                </div>
+            </div>
+
             {/* Event List */}
             <div className="event-list-section">
 
                 <div className="event-list-heading">
                     <div>
-                        <h2>All Events</h2>
-                        <p>View all created events.</p>
+                        <h2>Manage Events</h2>
+                        <p>View and manage your created events.</p>
                     </div>
 
-                    <span>{events.length} Events</span>
+                    <span>{filteredEvents.length} Events</span>
+                </div>
+
+                {/* Event Status Filters */}
+                <div className="event-status-filters">
+                    <button type="button" className={eventFilter === "all" ? "active" : ""} onClick={() => handleEventFilter("all")}>
+                        All Events <span>{events.length}</span>
+                    </button>
+                    <button type="button" className={eventFilter === "upcoming" ? "active" : ""} onClick={() => handleEventFilter("upcoming")}>
+                        Upcoming <span>{upcomingEvents.length}</span>
+                    </button>
+                    <button type="button" className={eventFilter === "completed" ? "active" : ""} onClick={() => handleEventFilter("completed")}>
+                        Completed <span>{completedEvents.length}</span>
+                    </button>
                 </div>
 
                 <div className="event-table-container">
@@ -317,6 +387,7 @@ export default function EventManagement() {
                                 <th>Category</th>
                                 <th>Venue</th>
                                 <th>Date</th>
+                                <th>Status</th>
                                 <th>Price</th>
                                 <th>Total Seats</th>
                                 <th>Available Seats</th>
@@ -328,13 +399,13 @@ export default function EventManagement() {
                         <tbody>
                             {loading ? (
                                 <tr>
-                                    <td colSpan="9" className="event-empty">
+                                    <td colSpan="10" className="event-empty">
                                         Loading events...
                                     </td>
                                 </tr>
-                            ) : events.length === 0 ? (
+                            ) : filteredEvents.length === 0 ? (
                                 <tr>
-                                    <td colSpan="9" className="event-empty">
+                                    <td colSpan="10" className="event-empty">
                                         No events found
                                     </td>
                                 </tr>
@@ -359,14 +430,21 @@ export default function EventManagement() {
 
                                         <td>{formatDate(event.date)}</td>
 
+                                        <td>
+                                            <span className={`event-status-badge ${new Date(event.date) < new Date() ? "completed" : "upcoming"}`}>
+                                                {new Date(event.date) < new Date() ? "Completed" : "Upcoming"}
+                                            </span>
+                                        </td>
+
                                         <td>₹{event.price}</td>
 
                                         <td>{event.totalSeats}</td>
 
                                         <td>{event.availableSeats}</td>
-
+                                       
                                         <td>
                                             <button
+                                                disabled={new Date(event.date) < new Date()}
                                                 type="button"
                                                 className="event-add-seats-btn"
                                                 onClick={() => handleAddSeats(event)}
@@ -377,6 +455,7 @@ export default function EventManagement() {
 
                                         <td>
                                             <button
+                                                disabled={new Date(event.date) < new Date()}
                                                 type="button"
                                                 className="event-delete-btn"
                                                 onClick={() => handleDeleteEvent(event)}
@@ -459,6 +538,18 @@ export default function EventManagement() {
                                 ×
                             </button>
                         </div>
+
+                        {createError && (
+                            <div className="event-error-message">
+                                {createError}
+                                <button
+                                    type="button"
+                                    onClick={() => setCreateError("")}
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        )}
 
                         <form onSubmit={handleSubmit(onSubmit)}>
 

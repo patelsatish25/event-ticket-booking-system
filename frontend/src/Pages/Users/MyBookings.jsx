@@ -8,6 +8,7 @@ import Header from "../../Components/Header";
 
 import "./MyBookings.css";
 
+
 function BookingCard({ booking, showCancel, onCancel }) {
     const event = booking.event;
 
@@ -28,48 +29,48 @@ const statusClass = isCancelled
         : "status-confirmed";
 
     return (
-        <div className="my-booking-card">
+        <article className="my-booking-card ticket-card">
 
-            <div className="my-booking-card-top">
+            <div className="my-booking-card-top ticket-card-header">
 
                 <div>
-                    <span className="booking-category">
+                    <span className="booking-category ticket-category">
                         {event.category}
                     </span>
 
-                    <h3>{event.name}</h3>
+                    <h3 className="ticket-event-name">{event.name}</h3>
 
-                    <p className="booking-venue">
+                    <p className="booking-venue ticket-venue">
                         <i className="bi bi-geo-alt"></i>
                         {event.venue}
                     </p>
                 </div>
-<span className={`booking-status ${statusClass}`}>
+<span className={`booking-status ticket-status ${statusClass}`}>
     {displayStatus}
 </span>
 
             </div>
 
-            <div className="booking-info-grid">
+            <div className="booking-info-grid ticket-info-grid">
 
-                <div className="booking-info-item">
+                <div className="booking-info-item ticket-info-item">
                     <span>Event Date</span>
                     <strong>
                         {new Date(event.date).toLocaleDateString()}
                     </strong>
                 </div>
 
-                <div className="booking-info-item">
+                <div className="booking-info-item ticket-info-item">
                     <span>Tickets</span>
                     <strong>{booking.tickets}</strong>
                 </div>
 
-                <div className="booking-info-item">
+                <div className="booking-info-item ticket-info-item">
                     <span>Total Amount</span>
                     <strong>₹{booking.totalPrice}</strong>
                 </div>
 
-                <div className="booking-info-item">
+                <div className="booking-info-item ticket-info-item">
                     <span>Booking Date</span>
                     <strong>
                         {new Date(
@@ -80,7 +81,12 @@ const statusClass = isCancelled
 
             </div>
 
-            {showCancel && (
+            <div className="ticket-card-bottom">
+                <div className="ticket-reference">
+                    <span>BOOKING ID</span>
+                    <strong>{String(booking._id).slice(-8).toUpperCase()}</strong>
+                </div>
+                {showCancel && (
                 <div className="booking-card-footer">
                     <button
                         className="cancel-ticket-btn"
@@ -89,9 +95,10 @@ const statusClass = isCancelled
                         Cancel Tickets
                     </button>
                 </div>
-            )}
+                )}
+            </div>
 
-        </div>
+        </article>
     );
 }
 
@@ -108,7 +115,7 @@ export default function MyBookings() {
     const fetchBookings = async () => {
         try {
             const response = await getMyBookings();
-
+            console.log(response)
             setBookings(response.data.data || []);
 
         } catch (err) {
@@ -184,10 +191,10 @@ export default function MyBookings() {
                         Loading your bookings...
                     </div>
                 ) : (
-                    <div className="my-bookings-page">
+                    <div className="my-bookings-page bookings-dashboard">
 
             {/* Page Header */}
-            <div className="my-bookings-header">
+            <div className="my-bookings-header bookings-page-heading">
 
                 <div>
                     <span className="my-bookings-subtitle">
@@ -222,12 +229,19 @@ export default function MyBookings() {
             )}
 
             {/* Active Bookings */}
-            <section className="booking-section">
+            <section className="booking-section bookings-panel active-bookings-panel">
 
                 <div className="booking-section-header">
                     <div>
-                        <h2>Active Bookings</h2>
-                        <p>Your upcoming confirmed events.</p>
+                        <div className="booking-section-title">
+                            <span className="booking-section-icon active-icon">
+                                <i className="bi bi-ticket-perforated"></i>
+                            </span>
+                            <div>
+                                <h2>Active Bookings</h2>
+                                <p>Your upcoming confirmed events.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <span className="booking-count">
@@ -248,7 +262,7 @@ export default function MyBookings() {
                         </p>
                     </div>
                 ) : (
-                    <div className="booking-list">
+                    <div className="booking-list ticket-booking-list">
                         {activeBookings.map((booking) => (
                             <BookingCard
                                 key={booking._id}
@@ -263,12 +277,19 @@ export default function MyBookings() {
             </section>
 
             {/* Booking History */}
-            <section className="booking-section history-section">
+            <section className="booking-section history-section bookings-panel">
 
                 <div className="booking-section-header">
                     <div>
-                        <h2>Booking History</h2>
-                        <p>Your past events and cancelled bookings.</p>
+                        <div className="booking-section-title">
+                            <span className="booking-section-icon history-icon">
+                                <i className="bi bi-clock-history"></i>
+                            </span>
+                            <div>
+                                <h2>Booking History</h2>
+                                <p>Your past events and cancelled bookings.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <span className="booking-count history-count">
@@ -289,7 +310,7 @@ export default function MyBookings() {
                         </p>
                     </div>
                 ) : (
-                    <div className="booking-list">
+                    <div className="booking-list ticket-booking-list">
                         {historyBookings.map((booking) => (
                             <BookingCard
                                 key={booking._id}

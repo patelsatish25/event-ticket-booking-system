@@ -1,4 +1,6 @@
-import { createContext, useContext, useState } from "react";
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { getMe } from "../services/authService";
 
 export const AuthContext = createContext();
 
@@ -11,6 +13,48 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(() => {
         return localStorage.getItem("token") || null;
     });
+
+    // Add loading state
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+
+        const fetchCurrentUser = async () => {
+            try {
+                const savedToken = localStorage.getItem("token");
+
+                if (!savedToken) {
+                    setUser(null);
+                    return;
+                }
+
+                const latestUser = await getMe();
+
+                setUser(latestUser);
+
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(latestUser)
+                );
+
+            } catch (error) {
+
+                console.error("Failed to fetch current user:", error);
+
+                setUser(null);
+                setToken(null);
+
+                localStorage.removeItem("user");
+                localStorage.removeItem("token");
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchCurrentUser();
+
+    }, []);
 
     const login = (userData, authToken) => {
         setUser(userData);
@@ -33,6 +77,7 @@ export const AuthProvider = ({ children }) => {
             value={{
                 user,
                 token,
+                loading,
                 login,
                 logout,
                 isAuthenticated: !!token

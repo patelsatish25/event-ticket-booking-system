@@ -126,7 +126,7 @@
 
 .event-details-content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
     margin-top: 28px;
     align-items: start;
@@ -267,6 +267,90 @@
 .event-availability-card > strong {
     color: #9100e8;
     font-size: 25px;
+}
+
+
+/* =================================
+   BOOKING MODAL TRIGGER
+================================= */
+
+.open-booking-btn {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #8500dc, #a400f5);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.open-booking-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(145, 0, 232, 0.2);
+}
+
+.open-booking-btn:disabled {
+    background: #c9bfd2;
+    cursor: not-allowed;
+}
+
+/* =================================
+   BOOKING MODAL
+================================= */
+
+.booking-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 12, 38, 0.58);
+}
+
+.event-booking-card.booking-modal {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 28px;
+    animation: bookingModalIn 0.2s ease-out;
+}
+
+.booking-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: #f5edf9;
+    color: #5d476b;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.booking-modal-close:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes bookingModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 /* =================================
@@ -523,7 +607,7 @@
     }
 
     .event-details-content {
-        grid-template-columns: minmax(0, 1fr) 310px;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
     }
 
@@ -558,10 +642,6 @@
 
     .event-details-content {
         grid-template-columns: 1fr;
-    }
-
-    .event-booking-card {
-        position: static;
     }
 }
 
@@ -604,4 +684,93 @@
     .event-booking-card {
         padding: 20px;
     }
+}
+.booking-success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.booking-success-animation {
+    background: #fff;
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    animation: scaleIn 0.4s ease;
+}
+
+.success-checkmark {
+    width: 75px;
+    height: 75px;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+    animation: popIn 0.5s ease 0.1s both;
+}
+
+.booking-success-animation h2 {
+    color: #16a34a;
+    margin-bottom: 10px;
+}
+
+.booking-success-animation p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.redirect-loader {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #dcfce7;
+    border-top-color: #16a34a;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.8s linear infinite;
+}
+
+.booking-success-animation span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); }
 }

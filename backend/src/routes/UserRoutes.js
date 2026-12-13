@@ -13,5 +13,6 @@ UserRouter.get(
     getUsers
 );
 UserRouter.get("/:id/user",authMiddleware,getUserById)
+
 UserRouter.put("/:id/role",authMiddleware,MasteradminMiddleware,UpdateUserRoles)
 module.exports = UserRouter;
